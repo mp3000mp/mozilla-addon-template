@@ -31,6 +31,7 @@ A minimal Firefox WebExtension template (Manifest V3), meant to be copied as the
 | `src/options.*`     | Options page                                                               |
 | `src/utils.ts`      | Typed access to the options in `browser.storage.sync`, with defaults       |
 | `src/public/`       | Static files copied as is (icons)                                          |
+| `src/test/`         | Test helpers: mocked `browser` API, setup run before each test file        |
 
 Stack: TypeScript, Vite + `vite-plugin-web-extension` (builds `src/` into `dist/`), Vitest, web-ext (run, lint, sign). Node version: `.nvmrc`.
 
@@ -57,6 +58,8 @@ npx vitest related <files> --run    # only the tests related to these files (imp
 
 ## Writing tests
 
+- Use the `browser` exported by `src/test/setup.ts`, not the global: the global has the type of the real API, so the mock's helpers (`data`, `fire()`) would not typecheck. Add to `src/test/browser-mock.ts` the APIs the code starts using: a missing one only shows up as `undefined is not a function` at run time.
+- Import an entry script (`background`, `content`, `options`) inside the test with `await import()`, never at the top: it runs at import, and the setup resets the modules before each test so that each one starts from a fresh script.
 - Reproduce a bug with a failing test before fixing it: a fix for a problem you never saw fail cannot be verified.
 - Revert-verify every new test: put the old code back for a moment and check that the test fails, with the expected error and not another one. A test that also passes on the old code protects existing behaviour, it does not prove the fix. Restore the fix and check `git diff` before going on.
 - When a fix has several parts, revert each one on its own: each part needs a test that fails without it.

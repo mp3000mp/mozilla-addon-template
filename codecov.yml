@@ -18,5 +18,6 @@ ignore:
   - 'dist'
   - 'node_modules'
   - '**/*.test.ts'
+  - 'src/test'
   - 'src/manifest.json'
   - 'src/public'

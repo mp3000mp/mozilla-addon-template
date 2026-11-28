@@ -12,8 +12,8 @@
     "lint:ext": "web-ext lint --source-dir=dist",
     "format": "prettier --write .",
     "format:ci": "prettier --check .",
-    "test": "vitest run --passWithNoTests",
-    "test:cov": "vitest run --coverage --passWithNoTests",
+    "test": "vitest run",
+    "test:cov": "vitest run --coverage",
     "start": "dotenv -- web-ext run --source-dir=dist",
     "sign": "npm run build && dotenv -- web-ext sign --source-dir=dist --artifacts-dir=web-ext-artifacts"
   },
@@ -29,6 +29,7 @@
     "dotenv-cli": "^11.0.0",
     "eslint": "^9.39.4",
     "globals": "^17.6.0",
+    "jsdom": "^31.0.1",
     "prettier": "^3.8.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.2",
