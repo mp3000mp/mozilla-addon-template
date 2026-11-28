@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src --fix",
     "lint:ci": "eslint src",
-    "lint:ext": "web-ext lint --source-dir=dist",
+    "lint:ext": "web-ext lint --source-dir=dist --warnings-as-errors",
     "format": "prettier --write .",
     "format:ci": "prettier --check .",
     "test": "vitest run",
