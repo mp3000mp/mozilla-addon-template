@@ -11,3 +11,6 @@ todo.txt
 /web-ext-artifacts
 
 .web-extension-id
+
+# Claude Code: personal settings stay private (project config in .claude/ is versioned)
+/.claude/settings.local.json

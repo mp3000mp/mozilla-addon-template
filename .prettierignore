@@ -2,3 +2,6 @@ dist
 node_modules
 web-ext-artifacts
 package-lock.json
+# Shared byte for byte with other repositories: formatting them here would fork them
+.claude/hooks
+.claude/skills
