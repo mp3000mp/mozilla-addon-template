@@ -50,4 +50,13 @@ describe('onOptionChanged', () => {
 
     expect(callback).not.toHaveBeenCalled()
   })
+
+  it('ignores the other storage areas', async () => {
+    const callback = vi.fn()
+    onOptionChanged('optionA', callback)
+
+    await browser.storage.local.set({ optionA: 'local' })
+
+    expect(callback).not.toHaveBeenCalled()
+  })
 })

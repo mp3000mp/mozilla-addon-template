@@ -27,13 +27,19 @@ type StorageChanges = Record<string, { oldValue?: unknown; newValue?: unknown }>
 
 /**
  * An in-memory storage area with Firefox's get() signatures. Like Firefox, set() and remove()
- * fire `storage.onChanged`, so the code under test sees its own writes.
+ * fire the area's own `onChanged` and the global `storage.onChanged` (with the area name), so the
+ * code under test sees its own writes.
  */
-export function createStorageArea(name: string, onChanged: ReturnType<typeof createEvent>) {
+export function createStorageArea(name: string, globalOnChanged: ReturnType<typeof createEvent>) {
   const data: Record<string, unknown> = {}
-  const notify = (changes: StorageChanges) => onChanged.fire(changes, name)
+  const onChanged = createEvent()
+  const notify = async (changes: StorageChanges) => {
+    await onChanged.fire(changes)
+    await globalOnChanged.fire(changes, name)
+  }
   return {
     data,
+    onChanged,
     get: vi.fn(async (keys?: string | string[] | Record<string, unknown> | null) => {
       if (keys === undefined || keys === null) return structuredClone(data)
       if (typeof keys === 'string') keys = [keys]
