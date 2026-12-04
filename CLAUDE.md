@@ -73,10 +73,18 @@ npx vitest related <files> --run    # only the tests related to these files (imp
 - On Stop, if the working tree changed since the last green run: prettier and eslint on the changed files, the full typecheck (types cross files), the related tests, and the build plus `web-ext lint` when the manifest, a page or a static file changed. A failure is sent back to you to fix (3 attempts max).
 - Let the Stop hook run these checks when you finish: run them yourself only to iterate, or when the hook skipped a step or hooks are off. Run by hand just before finishing, they run twice.
 
+## Big changes
+
+- Treat a change as big when it changes the manifest's permissions, adds an entry script or a page, or changes the format of what is stored; the user can force it or skip it in a word. Just do the rest: on a small diff a review cycle costs more than it catches.
+- For a big change, write the plan in `.claude/plans/<topic>.md` with the current vs target behaviour when it is not trivial: the user validates a change of behaviour, not only code, and that is where regressions hide.
+- Run `/review-plan` on your own once the plan is written and wait for the user to settle it; run `/review-code` on your own once the code is done: three reviewers with separate angles catch what one pass anchored on its own plan misses.
+- Treat the plan as a working file, not memory: `/review-code` moves out of it what must last, then deletes it, otherwise it drifts from the code.
+
 ## Working conventions
 
 - Use Conventional Commits (`feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `ci:`). The type of each commit reads at a glance in `git log`.
 - Make **one feature or fix per commit**, including what it needs to land: config, fixes required to make it pass, docs, memory and backlog updates. Split only what is unrelated (a dependency upgrade next to a feature, a drive-by refactor). Reading how a feature was built should not mean jumping between 15 commits.
-- Commit only when the user asks: they review the working tree before anything enters the history, and signing needs their GPG key unlocked.
+- Commit a big change yourself once the user has settled the `/review-code` report and done the checks by hand: they reviewed it through that report. Anything else, commit only when the user asks: without a review cycle, they review the working tree before anything enters the history.
+- If signing fails, stop and ask the user to unlock their GPG key; never bypass signing (`--no-gpg-sign`, `-c commit.gpgsign=false`): unsigned commits would enter the history.
 - Never push: the user pushes, and it is denied in `.claude/settings.json` anyway. The user reviews before publishing.
 - **No AI attribution**: no `Co-Authored-By` trailer and no authorship credit to Claude, Anthropic or any other AI tool in code, commit messages, pull request titles and bodies, or comments. The git history is not an advertising space. Documenting the tooling (`CLAUDE.md`, `.claude/`, a README section on working with Claude Code) is not credit: keep it.

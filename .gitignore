@@ -14,3 +14,6 @@ todo.txt
 
 # Claude Code: personal settings stay private (project config in .claude/ is versioned)
 /.claude/settings.local.json
+
+# claude: plans are working files for the change in progress, deleted once done
+/.claude/plans/
