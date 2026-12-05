@@ -29,7 +29,7 @@ The project-specific part of `/review-plan` and `/review-code`; the procedure is
    data, message senders checked; `CLAUDE.md` rules and the decisions, duplication with
    `src/utils.ts`.
 3. **Tests**: does each behaviour change have a test that would fail without it? The `browser`
-   mock extended for each new API, entry scripts imported with `await import()`, changed lines
+   mock extended for each new API, changed lines
    covered by the related tests (`npx vitest related <files> --run --coverage
    --coverage.include=<file> --coverage.reporter=text`), build and `web-ext lint` when the manifest
    changed.
